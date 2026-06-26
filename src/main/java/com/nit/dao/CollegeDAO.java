@@ -20,4 +20,7 @@ public interface CollegeDAO
 
 	// Delete Student
 	public int deleteStudent(int id);
+	
+	// Search Student
+	List<Student> searchStudents(String keyword);
 }

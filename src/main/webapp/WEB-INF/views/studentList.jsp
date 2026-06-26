@@ -93,6 +93,82 @@ background:#0D47A1;
 
 }
 
+.search-box{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:10px;
+
+margin:25px 0;
+
+}
+
+.search-box input{
+
+width:350px;
+
+padding:12px;
+
+border:none;
+
+border-radius:30px;
+
+outline:none;
+
+font-size:16px;
+
+}
+
+.search-btn{
+
+padding:12px 25px;
+
+border:none;
+
+border-radius:30px;
+
+background:#2E7D32;
+
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+
+}
+
+.search-btn:hover{
+
+background:#1B5E20;
+
+}
+
+.reset-btn{
+
+padding:12px 25px;
+
+border-radius:30px;
+
+background:#E53935;
+
+color:white;
+
+text-decoration:none;
+
+font-size:16px;
+
+}
+
+.reset-btn:hover{
+
+background:#C62828;
+
+}
+
 table{
 
 width:100%;
@@ -191,13 +267,37 @@ color:#ddd;
 
 <div>
 
-<a href="home" class="button">🏠 Home</a>
+<a href="${pageContext.request.contextPath}/home" class="button">
+🏠 Home
+</a>
 
-<a href="admission" class="button">➕ New Admission</a>
+<a href="${pageContext.request.contextPath}/admission" class="button">
+➕ New Admission
+</a>
 
 </div>
 
 </div>
+
+<!-- Search Box -->
+
+<form action="searchStudent" method="get" class="search-box">
+
+<input
+type="text"
+name="keyword"
+placeholder="🔍 Search by Name, Email, Mobile or Course"
+required>
+
+<button type="submit" class="search-btn">
+🔍 Search
+</button>
+
+<a href="${pageContext.request.contextPath}/students" class="reset-btn">
+🔄 Reset
+</a>
+
+</form>
 
 <table>
 
@@ -295,7 +395,7 @@ No Students Found
 
 <div class="footer">
 
-© 2026 College Admission Portal | Developed by <b>Ram Pravesh Verma</b>
+© 2026 College Admission Portal | Developed by <b>Ram Verma</b>
 
 </div>
 

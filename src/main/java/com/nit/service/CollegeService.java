@@ -20,4 +20,7 @@ public interface CollegeService
 
     // Delete Student
     public int deleteStudent(int id);
+    
+ // Search Student
+    List<Student> searchStudents(String keyword);
 }

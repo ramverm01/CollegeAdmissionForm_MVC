@@ -213,9 +213,9 @@ flex-direction:column;
 
 <h1>✏ Update Student Details</h1>
 
-<form:form action="updateStudent"
-method="post"
-modelAttribute="student">
+<form:form action="${pageContext.request.contextPath}/updateStudent"
+           method="post"
+           modelAttribute="student">
 
 <form:hidden path="id"/>
 
@@ -343,8 +343,8 @@ Update
 Reset
 </button>
 
-<a href="students" class="back">
-Back
+<a href="${pageContext.request.contextPath}/students" class="back">
+    Back
 </a>
 
 </div>

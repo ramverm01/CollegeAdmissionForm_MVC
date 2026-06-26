@@ -92,5 +92,26 @@ public class CollegeDAOImpl implements CollegeDAO
         String sql = "DELETE FROM student WHERE id=?";
         return jdbcTemplate.update(sql, id);
     }
+    
+ // Search Student
+    @Override
+    public List<Student> searchStudents(String keyword)
+    {
+        String sql = "SELECT * FROM student WHERE "
+                   + "name LIKE ? OR "
+                   + "email LIKE ? OR "
+                   + "mobile LIKE ? OR "
+                   + "course LIKE ?";
+
+        String searchKey = "%" + keyword + "%";
+
+        return jdbcTemplate.query(
+                sql,
+                new StudentRowMapper(),
+                searchKey,
+                searchKey,
+                searchKey,
+                searchKey);
+    }
 
 }

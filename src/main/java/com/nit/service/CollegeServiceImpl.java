@@ -49,5 +49,12 @@ public class CollegeServiceImpl implements CollegeService
     {
         return collegeDAO.deleteStudent(id);
     }
+    
+ // Search Student
+    @Override
+    public List<Student> searchStudents(String keyword)
+    {
+        return collegeDAO.searchStudents(keyword);
+    }
 
 }
